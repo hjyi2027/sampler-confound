@@ -1313,3 +1313,41 @@ Left out, and staying out unless someone picks the project up again:
 - A dated re-run of the probe matrix, for the same reason.
 - The variance study. It needs more model levels than one provider's band of
   similar models has (2026-09-22).
+
+## 2026-12-07: checked again
+
+The closing check was repeated on a fresh clone of the public repository, with
+a virtual environment built from requirements.txt alone. This time it ran on
+Python 3.14 with numpy 2.5.5, scipy 1.18.1 and matplotlib 3.11.2, all newer
+than anything CI had run. 362 tests passed and every CI report step exited 0.
+NUMBERS.md, cells.csv and the six generated tables came out byte-identical to
+the committed ones. The two figure PDFs differ in bytes, as the closing entry
+expected across matplotlib versions, and rendered side by side they show the
+same data, labels and layout.
+
+The bibliography was checked against arXiv. All seven arXiv ids resolve, and
+the titles and full author lists match refs.bib. The numbers the report quotes
+from cited work were checked in the full texts: 31 endpoints at nine providers
+(Gao et al.), up to 16.6 points on GSM8K and Ollama's default repetition
+penalty of 1.1 (Pape et al.), 5 to 15 points across seeds (Hochlehnert et al.),
+and the quantization audits of named providers (Karvonen et al.).
+
+Three related-work sentences were wrong or loose, and are rewritten:
+
+- Li et al. were said to recommend decoding-compliance checks of the kind this
+  audit runs. None of the three arXiv versions of their paper does. Appendix C
+  of v2 and v3 recommends a two-sample identity test that holds the decoding
+  parameters fixed, and the paper lists a changed decoding default among the
+  ways an endpoint can differ from its checkpoint.
+- Ippolito et al. were said to use prompts with small support. Their prompts
+  induce a known, close-to-uniform distribution over a set of words, and
+  estimating k needs that set to be larger than k.
+- The 0% to 86% agreement range from Atil et al. comes from their few-shot
+  table. Their zero-shot table reaches about 97%. The sentence now says
+  few-shot.
+
+main.pdf is rebuilt. No number in the report changed.
+
+LICENSE carried a note about the data after the MIT text, so GitHub's licence
+detection reported "Other" while CITATION.cff said MIT. The note moved to a
+License section at the end of README, and LICENSE is the standard MIT text.

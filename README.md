@@ -305,7 +305,10 @@ Full decision log in [TASKS.md](TASKS.md).
 Closed as of 12 November 2026. The audit is complete for the one provider it
 covers, and the report, the records and the code agree with each other. A
 fresh clone, with only `requirements.txt` installed, passes the test suite and
-regenerates the same tables and the same `paper/NUMBERS.md`.
+regenerates the same tables and the same `paper/NUMBERS.md`. On 7 December
+2026 that check was repeated on newer library versions, and three
+related-work sentences in the report were corrected against the papers they
+cite.
 
 Four things were left out. A second provider would show whether the findings
 are specific to Fireworks, and it needs accounts and keys for the other six
@@ -313,3 +316,10 @@ adapters. The seed was tested at temperature 0 only. A re-run of the probes
 would be a new dated snapshot. The variance study needs more model levels than
 one provider offers. [TASKS.md](TASKS.md) is the full log, including the
 decisions that were reversed.
+
+## License
+
+The code is released under the MIT License ([LICENSE](LICENSE)). The benchmark
+problem sets under `data/` are redistributed under their own licences, and
+[data/MANIFEST.json](data/MANIFEST.json) gives the source and sha256 of each
+file.
